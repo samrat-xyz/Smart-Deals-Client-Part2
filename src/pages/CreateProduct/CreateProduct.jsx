@@ -1,8 +1,10 @@
 import axios from "axios";
 import React from "react";
 import Swal from "sweetalert2";
+import useAuth from "../../hooks/useAuth";
 
 function CreateProduct() {
+    const {user} = useAuth()
   const handleSubmit = (e) => {
     e.preventDefault();
     const buyerName = e.target.buyer_name.value;
@@ -17,6 +19,8 @@ function CreateProduct() {
       buyer_image,
       bid_price,
       contact_info,
+      photo:user.photoURL,
+      name : user.displayName
     };
     axios
       .post("http://localhost:3030/products", productDetails)
