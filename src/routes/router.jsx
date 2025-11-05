@@ -7,6 +7,7 @@ import MyProducts from "../pages/MyProducts/MyProducts";
 import PrivateRoutes from "../PrivateRoutes/PrivateRoutes";
 import ProductsDetails from "../pages/ProductsDetails/ProductsDetails";
 import MyBids from "../pages/MyBids/MyBids";
+import CreateProduct from "../pages/CreateProduct/CreateProduct";
 
 export const router = createBrowserRouter([
   {
@@ -43,6 +44,11 @@ export const router = createBrowserRouter([
       {
         path:'/my-bids',
         Component:MyBids
+      }
+      ,
+      {
+        path:'/create-product',
+        element:<CreateProduct></CreateProduct>
       }
     ],
   },

@@ -37,7 +37,7 @@ function Navbar() {
         <NavLink to='/my-bids'>My Bids</NavLink>
       </li>
       <li>
-        <NavLink>Create Products</NavLink>
+        <NavLink to='/create-product'>Create Products</NavLink>
       </li>
     </>
   );

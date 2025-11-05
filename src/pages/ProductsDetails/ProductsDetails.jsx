@@ -2,19 +2,23 @@ import React, { use, useEffect, useState } from "react";
 import { useLoaderData, Link } from "react-router";
 import { AuthContext } from "../../context/AuthContext";
 import Swal from "sweetalert2";
-
+import axios from 'axios'
 function ProductsDetails() {
   const productDetail = useLoaderData();
   const [bids, setBids] = useState([]);
   const { user } = use(AuthContext);
 
   useEffect(() => {
-    fetch(`http://localhost:3030/products/bids/${productDetail._id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        setBids(data);
-      });
+    axios(`http://localhost:3030/products/bids/${productDetail._id}`)
+    .then(data =>setBids(data.data))
   }, [productDetail._id]);
+  // useEffect(() => {
+  //   fetch(`http://localhost:3030/products/bids/${productDetail._id}`)
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       setBids(data);
+  //     });
+  // }, [productDetail._id]);
 
   const handleBid = (e) => {
     e.preventDefault();
